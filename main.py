@@ -2068,6 +2068,19 @@
 
 
 
+# def frequency_array(arr):
+#     freq = [0] * 101
+#     for x in arr:
+#         freq[x - 900] += 1
+#     return freq
+
+
+# res = frequency_array([901, 901, 902, 910])
+# print(res[:12])  # [0, 2, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+# print(len(res))  # 101
+
+
+
 
 class Node:
     def __init__(self,value):
@@ -2253,27 +2266,3 @@ print("\nLevel order :")
 b1.level_order(b1.root)
 
 
-
-
-
-# b1.deletenode(b1.root,4)
-# b1.deletenode(b1.root,4)
-
-
-# def deletenode(self ,rt, val):
-#         if rt is None:
-#             return rt
-#         if val<rt.data:
-#             rt.left = self.deletenode(rt.left,val)
-#         elif val>rt.data:
-#             rt.right = self.deletenode(rt.right,val)
-#         else:
-#             if rt.left is None:
-#                 return rt.right
-#             if rt.right is None:
-#                 return rt.left
-#         # when node as both left and right child 
-#         succ = self.get_successor(rt)
-#         rt.data = succ.data
-#         rt.right = self.deletenode(rt.right,succ.data)
-#         return rt
