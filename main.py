@@ -2267,23 +2267,48 @@
 
 
 
-from collections import Counter
+# from collections import Counter
 
 
-def unique_occurrences(arr):
-    freq = Counter(arr).values()
-    return len(freq) == len(set(freq))
+# def unique_occurrences(arr):
+#     freq = Counter(arr).values()
+#     return len(freq) == len(set(freq))
 
 
-print(unique_occurrences([1, 2, 2, 1, 1, 3]))  
-print(unique_occurrences([1, 2]))              
+# print(unique_occurrences([1, 2, 2, 1, 1, 3]))  
+# print(unique_occurrences([1, 2]))              
 
 
 
-def sum_of_unique(nums):
-    return sum(x for x, c in Counter(nums).items() if c == 1)
+# def sum_of_unique(nums):
+#     return sum(x for x, c in Counter(nums).items() if c == 1)
 
 
-print(sum_of_unique([1, 2, 3, 2]))     # 4
-print(sum_of_unique([1, 1, 1, 1, 1]))  # 0
-print(sum_of_unique([1, 2, 3, 4, 5]))  # 15
+# print(sum_of_unique([1, 2, 3, 2]))     # 4
+# print(sum_of_unique([1, 1, 1, 1, 1]))  # 0
+# print(sum_of_unique([1, 2, 3, 4, 5]))  # 15
+
+
+
+def analyzeNumber(n: int) -> dict:
+    def is_prime(x):
+        if x < 2:
+            return False
+        if x % 2 == 0:
+            return x == 2
+        i = 3
+        while i * i <= x:
+            if x % i == 0:
+                return False
+            i += 2
+        return True
+
+    return {
+        "is_even": n % 2 == 0,
+        "is_positive": n > 0,
+        "is_prime": is_prime(n),
+        "is_perfect_square": n >= 0 and int(n**0.5)**2 == n,
+        "digit_count": len(str(abs(n))),
+    }
+
+print(analyzeNumber(123))
