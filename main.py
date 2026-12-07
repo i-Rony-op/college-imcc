@@ -2290,34 +2290,52 @@
 
 
 
-def analyzeNumber(n: int) -> dict:
-    def is_prime(x):
-        if x < 2:
-            return False
-        if x % 2 == 0:
-            return x == 2
-        i = 3
-        while i * i <= x:
-            if x % i == 0:
-                return False
-            i += 2
-        return True
+# def analyzeNumber(n: int) -> dict:
+#     def is_prime(x):
+#         if x < 2:
+#             return False
+#         if x % 2 == 0:
+#             return x == 2
+#         i = 3
+#         while i * i <= x:
+#             if x % i == 0:
+#                 return False
+#             i += 2
+#         return True
 
-    return {
-        "is_even": n % 2 == 0,
-        "is_positive": n > 0,
-        "is_prime": is_prime(n),
-        "is_perfect_square": n >= 0 and int(n**0.5)**2 == n,
-        "digit_count": len(str(abs(n))),
-    }
+#     return {
+#         "is_even": n % 2 == 0,
+#         "is_positive": n > 0,
+#         "is_prime": is_prime(n),
+#         "is_perfect_square": n >= 0 and int(n**0.5)**2 == n,
+#         "digit_count": len(str(abs(n))),
+#     }
 
-print(analyzeNumber(123))
-
-
-def is_leap_year(year):
-    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+# print(analyzeNumber(123))
 
 
-print(is_leap_year(2020))  
-print(is_leap_year(1900))  
-print(is_leap_year(2000))  
+# def is_leap_year(year):
+#     return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+
+
+# print(is_leap_year(2020))  
+# print(is_leap_year(1900))  
+# print(is_leap_year(2000))  
+
+
+import numpy as np
+
+arr = np.array([1, 2, 3, 4, 5])
+arr2 = np.array([[1, 2, 3, 4, 5], [6, 7, 8, 9, 10],[2,0,3,32,0],[93,0,98,0,83]])
+
+
+print(arr)
+print(arr2)
+print(arr2.ndim)
+print(arr2.shape)
+print(arr2.dtype)
+print(arr2.size)
+print(arr2+5)
+print(arr2-5)
+print(np.zeros((3,3)))
+print(np.ones((3,3)))
