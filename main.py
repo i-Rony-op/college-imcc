@@ -2323,6 +2323,22 @@
 # print(is_leap_year(2000))  
 
 
+# def subarray_sum(nums: list[int], k: int) -> int:
+#     count = 0
+#     prefix = 0
+#     seen = {0: 1}  # prefix sum -> times seen (empty prefix counts once)
+#     for x in nums:
+#         prefix += x
+#         count += seen.get(prefix - k, 0)
+#         seen[prefix] = seen.get(prefix, 0) + 1
+#     return count
+
+
+# print(subarray_sum([1, 1, 1], 2))  # 2
+# print(subarray_sum([1, 2, 3], 3))  # 2
+# print(subarray_sum([1, -1, 0], 0)) # 3
+
+
 import numpy as np
 
 # arr = np.array([1, 2, 3, 4, 5])
