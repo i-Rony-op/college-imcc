@@ -2339,6 +2339,26 @@
 # print(subarray_sum([1, -1, 0], 0)) # 3
 
 
+# def product_except_self(nums: list[int]) -> list[int]:
+#     n = len(nums)
+#     ans = [1] * n
+
+#     left = 1
+#     for i in range(n):
+#         ans[i] = left        # product of everything left of i
+#         left *= nums[i]
+
+#     right = 1
+#     for i in range(n - 1, -1, -1):
+#         ans[i] *= right      # multiply by product of everything right of i
+#         right *= nums[i]
+
+#     return ans
+
+
+# print(product_except_self([1, 2, 3, 4]))       # [24, 12, 8, 6]
+# print(product_except_self([-1, 1, 0, -3, 3]))  # [0, 0, 9, 0, 0]
+
 import numpy as np
 
 # arr = np.array([1, 2, 3, 4, 5])
