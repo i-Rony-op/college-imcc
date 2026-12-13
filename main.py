@@ -2356,6 +2356,27 @@
 #     return ans
 
 
+
+
+# from collections import defaultdict
+
+
+# def group_anagrams(strs: list[str]) -> list[list[str]]:
+#     groups = defaultdict(list)
+#     for s in strs:
+#         count = [0] * 26
+#         for ch in s:
+#             count[ord(ch) - ord("a")] += 1
+#         groups[tuple(count)].append(s)
+#     return list(groups.values())
+
+
+# print(group_anagrams(["eat", "tea", "tan", "ate", "nat", "bat"]))
+# # [['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]
+# print(group_anagrams([""]))   # [['']]
+# print(group_anagrams(["a"]))  # [['a']]
+
+
 # print(product_except_self([1, 2, 3, 4]))       # [24, 12, 8, 6]
 # print(product_except_self([-1, 1, 0, -3, 3]))  # [0, 0, 9, 0, 0]
 
