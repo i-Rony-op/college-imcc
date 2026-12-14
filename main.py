@@ -2380,6 +2380,7 @@
 # print(product_except_self([1, 2, 3, 4]))       # [24, 12, 8, 6]
 # print(product_except_self([-1, 1, 0, -3, 3]))  # [0, 0, 9, 0, 0]
 
+from token import AMPER
 import numpy as np
 
 # arr = np.array([1, 2, 3, 4, 5])
@@ -2458,66 +2459,97 @@ patients = np.array([
      "Neha", "Karan", "Anjali", "Vikram", "Pooja"]
 ])
 
-heart_rate = np.array([
-    [72, 75, 78, 74, 76],
-    [85, 88, 90, 86, 84],
-    [90, 92, 95, 91, 93],
-    [68, 70, 72, 69, 71],
-    [105, 108, 110, 106, 104],
-])
+# heart_rate = np.array([
+#     [72, 75, 78, 74, 76],
+#     [85, 88, 90, 86, 84],
+#     [90, 92, 95, 91, 93],
+#     [68, 70, 72, 69, 71],
+#     [105, 108, 110, 106, 104],
+# ])
 
-print("Patient Heart Rate Data:")
-print(heart_rate)
+# print("Patient Heart Rate Data:")
+# print(heart_rate)
 
-average = heart_rate.mean(axis=1)
-print("\nAverage Heart Rate of Each Patient:")
-print(average)
+# average = heart_rate.mean(axis=1)
+# print("\nAverage Heart Rate of Each Patient:")
+# print(average)
 
-highest = heart_rate.max(axis=1)
-print("\nHighest Heart Rate of Each Patient:")
-print(highest)
+# highest = heart_rate.max(axis=1)
+# print("\nHighest Heart Rate of Each Patient:")
+# print(highest)
 
-total = heart_rate.sum(axis=0)
-print("\nTotal Heart Rate Each Day:")
-print(total)
+# total = heart_rate.sum(axis=0)
+# print("\nTotal Heart Rate Each Day:")
+# print(total)
 
-print(heart_rate>80)
-
-
-lowest = heart_rate.min(axis=1)
-print("\nLowest Heart Rate of Each Patient:")
-print(lowest)
+# print(heart_rate>80)
 
 
-print("\nPatient with Highest Average Heart Rate:")
-print(patients[0][np.argmax(average)])
+# lowest = heart_rate.min(axis=1)
+# print("\nLowest Heart Rate of Each Patient:")
+# print(lowest)
 
 
+# print("\nPatient with Highest Average Heart Rate:")
+# print(patients[0][np.argmax(average)])
 
 
 
 
-consumption = np.array([
-    [120.5, 135.8, 140.2, 150.6, 160.4, 155.9],
-    [200.5, 210.2, 190.8, 220.4, 230.6, 225.3],
-    [150.2, 160.5, 170.8, 165.4, 180.6, 175.2],
-    [90.5, 100.8, 110.3, 105.6, 115.2, 120.7],
-])
 
-print("Electricity Consumption:")
-print(consumption)
 
-total = consumption.sum(axis=1)
-print("\nTotal Consumption:", total)
+# consumption = np.array([
+#     [120.5, 135.8, 140.2, 150.6, 160.4, 155.9],
+#     [200.5, 210.2, 190.8, 220.4, 230.6, 225.3],
+#     [150.2, 160.5, 170.8, 165.4, 180.6, 175.2],
+#     [90.5, 100.8, 110.3, 105.6, 115.2, 120.7],
+# ])
 
-average = consumption.mean(axis=1)
-print("\nAverage Consumption:", average)
+# print("Electricity Consumption:")
+# print(consumption)
 
-highest = consumption.max(axis=1)
-print("\nHighest Consumption:", highest)
+# total = consumption.sum(axis=1)
+# print("\nTotal Consumption:", total)
 
-lowest = consumption.min(axis=1)
-print("\nLowest Consumption:", lowest)
+# average = consumption.mean(axis=1)
+# print("\nAverage Consumption:", average)
 
-monthly_total = consumption.sum(axis=0)
-print("\nMonthly Total Consumption:", monthly_total)
+# highest = consumption.max(axis=1)
+# print("\nHighest Consumption:", highest)
+
+# lowest = consumption.min(axis=1)
+# print("\nLowest Consumption:", lowest)
+
+# monthly_total = consumption.sum(axis=0)
+# print("\nMonthly Total Consumption:", monthly_total)
+
+import pandas as pd
+
+data = {
+  "Python": [72, 75, 78, 74, 76],
+  "DSA": [85, 88, 90, 86, 84],
+  "ADBMS": [90, 92, 95, 91, 93],
+  "NT": [68, 70, 72, 69, 71],
+}
+
+df = pd.DataFrame(data)
+print(df)
+print(df.shape)
+print(df.columns)
+print(df.index)
+print(df.size)
+print(df.dtypes)
+
+marks = pd.Series(
+  [72, 75, 78, 74, 76],
+  index=["Neha","Rakesh","Gaurav","Pranit","Dhruv"]  
+)
+
+print(marks)
+print(marks["Neha"])
+print(marks.mean())
+print(marks.max())
+print(marks.min())
+print(marks.sum())
+
+
