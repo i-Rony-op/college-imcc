@@ -2523,33 +2523,329 @@ patients = np.array([
 # monthly_total = consumption.sum(axis=0)
 # print("\nMonthly Total Consumption:", monthly_total)
 
+# import pandas as pd
+
+# data = {
+#   "Python": [72, 75, 78, 74, 76],
+#   "DSA": [85, 88, 90, 86, 84],
+#   "ADBMS": [90, 92, 95, 91, 93],
+#   "NT": [68, 70, 72, 69, 71],
+# }
+
+# df = pd.DataFrame(data)
+# print(df)
+# print(df.shape)
+# print(df.columns)
+# print(df.index)
+# print(df.size)
+# print(df.dtypes)
+
+# marks = pd.Series(
+#   [72, 75, 78, 74, 76],
+#   index=["Neha","Rakesh","Gaurav","Pranit","Dhruv"]  
+# )
+
+# print(marks)
+# print(marks["Neha"])
+# print(marks.mean())
+# print(marks.max())
+# print(marks.min())
+# print(marks.sum())
+
+
+
+
 import pandas as pd
 
-data = {
-  "Python": [72, 75, 78, 74, 76],
-  "DSA": [85, 88, 90, 86, 84],
-  "ADBMS": [90, 92, 95, 91, 93],
-  "NT": [68, 70, 72, 69, 71],
-}
+# =================================
+# 1. READ CSV FILE
+# =================================
 
-df = pd.DataFrame(data)
+df = pd.read_csv("sales.csv")
+
+print("\n----- ORIGINAL DATA -----")
 print(df)
+
+
+# =================================
+# 2. DISPLAY DATA
+# =================================
+
+print("\n----- HEAD -----")
+print(df.head())
+
+print("\n----- FIRST 10 ROWS -----")
+print(df.head(10))
+
+print("\n----- TAIL -----")
+print(df.tail())
+
+print("\n----- RANDOM 5 ROWS -----")
+print(df.sample(5))
+
+
+# =================================
+# 3. DATA INFORMATION
+# =================================
+
+print("\n----- SHAPE -----")
 print(df.shape)
-print(df.columns)
-print(df.index)
+
+print("\n----- SIZE -----")
 print(df.size)
+
+print("\n----- COLUMNS -----")
+print(df.columns)
+
+print("\n----- DATA TYPES -----")
 print(df.dtypes)
 
-marks = pd.Series(
-  [72, 75, 78, 74, 76],
-  index=["Neha","Rakesh","Gaurav","Pranit","Dhruv"]  
+print("\n----- INFO -----")
+df.info()
+
+print("\n----- DESCRIBE -----")
+print(df.describe())
+
+
+# =================================
+# 4. UNIQUE AND COUNT FUNCTIONS
+# =================================
+
+print("\n----- UNIQUE CATEGORY -----")
+print(df["Category"].unique())
+
+print("\n----- UNIQUE COUNT -----")
+print(df["Category"].nunique())
+
+print("\n----- VALUE COUNTS -----")
+print(df["Category"].value_counts())
+
+print("\n----- PRODUCT COUNTS -----")
+print(df["Product"].value_counts())
+
+print("\n----- NON NULL COUNT -----")
+print(df.count())
+
+
+# =================================
+# 5. STATISTICAL FUNCTIONS
+# =================================
+
+print("\n----- SUM -----")
+print(df["Price"].sum())
+
+print("\n----- MEAN -----")
+print(df["Price"].mean())
+
+print("\n----- MEDIAN -----")
+print(df["Price"].median())
+
+print("\n----- MODE -----")
+print(df["Price"].mode())
+
+print("\n----- MAXIMUM -----")
+print(df["Price"].max())
+
+print("\n----- MINIMUM -----")
+print(df["Price"].min())
+
+print("\n----- STANDARD DEVIATION -----")
+print(df["Price"].std())
+
+print("\n----- VARIANCE -----")
+print(df["Price"].var())
+
+
+# =================================
+# 6. FILTERING
+# =================================
+
+print("\n----- PRICE GREATER THAN 5000 -----")
+print(df[df["Price"] > 5000])
+
+print("\n----- PRICE LESS THAN 1000 -----")
+print(df[df["Price"] < 1000])
+
+print("\n----- ELECTRONICS PRODUCTS -----")
+print(df[df["Category"] == "Electronics"])
+
+print("\n----- MULTIPLE CONDITIONS -----")
+print(df[(df["Price"] > 1000) & (df["Qty"] > 2)])
+
+print("\n----- ISIN -----")
+print(df[df["Category"].isin(["Electronics", "Furniture"])])
+
+print("\n----- BETWEEN -----")
+print(df[df["Price"].between(500, 5000)])
+
+
+# =================================
+# 7. SORTING
+# =================================
+
+print("\n----- ASCENDING ORDER -----")
+print(df.sort_values("Price"))
+
+print("\n----- DESCENDING ORDER -----")
+print(df.sort_values("Price", ascending=False))
+
+print("\n----- TOP 5 EXPENSIVE PRODUCTS -----")
+print(df.nlargest(5, "Price"))
+
+print("\n----- TOP 5 CHEAPEST PRODUCTS -----")
+print(df.nsmallest(5, "Price"))
+
+
+# =================================
+# 8. MISSING VALUES
+# =================================
+
+print("\n----- NULL VALUES -----")
+print(df.isnull().sum())
+
+print("\n----- NOT NULL -----")
+print(df.notnull().sum())
+
+print("\n----- ANY NULL -----")
+print(df.isnull().values.any())
+
+
+# =================================
+# 9. DUPLICATE VALUES
+# =================================
+
+print("\n----- DUPLICATES -----")
+print(df.duplicated().sum())
+
+print("\n----- REMOVE DUPLICATES -----")
+df = df.drop_duplicates()
+
+
+# =================================
+# 10. COLUMN OPERATIONS
+# =================================
+
+print("\n----- SELECT ONE COLUMN -----")
+print(df["Product"])
+
+print("\n----- SELECT MULTIPLE COLUMNS -----")
+print(df[["Product", "Category", "Price"]])
+
+# Create new column
+df["Total_Sales"] = df["Qty"] * df["Price"]
+
+print("\n----- TOTAL SALES -----")
+print(df[["Product", "Qty", "Price", "Total_Sales"]])
+
+# Rename column
+df = df.rename(columns={"Qty": "Quantity"})
+
+print("\n----- RENAMED COLUMNS -----")
+print(df.columns)
+
+
+# =================================
+# 11. GROUP BY
+# =================================
+
+print("\n----- CATEGORY WISE SALES -----")
+print(df.groupby("Category")["Total_Sales"].sum())
+
+print("\n----- CATEGORY WISE QUANTITY -----")
+print(df.groupby("Category")["Quantity"].sum())
+
+print("\n----- CATEGORY WISE AVERAGE PRICE -----")
+print(df.groupby("Category")["Price"].mean())
+
+print("\n----- MULTIPLE AGGREGATIONS -----")
+print(df.groupby("Category")["Price"].agg(
+    ["sum", "mean", "min", "max", "count"]
+))
+
+
+# =================================
+# 12. STRING FUNCTIONS
+# =================================
+
+print("\n----- UPPERCASE -----")
+print(df["Category"].str.upper())
+
+print("\n----- LOWERCASE -----")
+print(df["Category"].str.lower())
+
+print("\n----- STRING LENGTH -----")
+print(df["Product"].str.len())
+
+print("\n----- CONTAINS LAPTOP -----")
+print(df[df["Product"].str.contains("Laptop", case=False)])
+
+
+# =================================
+# 13. APPLY AND MAP
+# =================================
+
+print("\n----- APPLY -----")
+df["Double_Price"] = df["Price"].apply(lambda x: x * 2)
+print(df["Double_Price"])
+
+print("\n----- MAP -----")
+df["Category_Code"] = df["Category"].map({
+    "Electronics": 1,
+    "Accessories": 2,
+    "Furniture": 3,
+    "Stationery": 4
+})
+print(df[["Category", "Category_Code"]])
+
+
+# =================================
+# 14. INDEX FUNCTIONS
+# =================================
+
+print("\n----- INDEX -----")
+print(df.index)
+
+print("\n----- ILOC -----")
+print(df.iloc[0])
+
+print("\n----- LOC -----")
+print(df.loc[0])
+
+print("\n----- RESET INDEX -----")
+df = df.reset_index(drop=True)
+
+
+# =================================
+# 15. FINAL SALES REPORT
+# =================================
+
+print("\n========== SALES REPORT ==========")
+
+print("Total Orders:", len(df))
+
+print("Total Quantity:", df["Quantity"].sum())
+
+print("Total Revenue:", df["Total_Sales"].sum())
+
+print("Average Price:", df["Price"].mean())
+
+print("\nCategory Wise Revenue:")
+print(df.groupby("Category")["Total_Sales"].sum())
+
+print("\nTop 5 Products by Sales:")
+print(df.nlargest(5, "Total_Sales")[
+    ["Product", "Total_Sales"]
+])
+
+
+# =================================
+# 16. EXPORT CSV FILES
+# =================================
+
+df.to_csv("Updated_Sales.csv", index=False)
+
+df[df["Category"] == "Electronics"].to_csv(
+    "Electronics_Sales.csv", index=False
 )
 
-print(marks)
-print(marks["Neha"])
-print(marks.mean())
-print(marks.max())
-print(marks.min())
-print(marks.sum())
-
-
+print("\nCSV FILES CREATED SUCCESSFULLY!")
