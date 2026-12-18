@@ -2554,7 +2554,7 @@ import numpy as np
 
 
 
-import pandas as pd
+# import pandas as pd
 
 # # =================================
 # # 1. READ CSV FILE
@@ -2866,85 +2866,403 @@ import pandas as pd
 # plt.tight_layout()
 # plt.show()
 
+# import matplotlib.pyplot as plt
+# #student Names
+# students = np.array(["Charu","Bharat","Swara","Ashish","Gaurav"])
+# #marks
+
+# marks=np.array([    [78,85,53,95],  
+#                     [89,78,89,25],   
+#                     [67,45,62,46],   
+#                     [56,58,71,63],   
+#                     [86,69,76,89] 
+#                ])
+
+# subjects = ["Python","DSA","ADBMS","NT"]
+# print(marks)
+# print(subjects)
+
+# #calculate sub wise average
+# sub_avg = marks.mean(axis = 0)
+
+# #calculate student wise avg
+# std_avg = marks.mean(axis = 1)
+
+# print("sub wise avg:",sub_avg)
+# print("stud wise avg:",std_avg)
+
+
+# plt.plot(
+#   subjects,
+#   sub_avg,
+#   color="red",
+#   marker="D",
+#   linestyle="-",
+#   linewidth=2,
+#   markersize=8
+# )
+# plt.title("Subject Wise Average")
+# plt.xlabel("Subjects")
+# plt.ylabel("Average Marks")
+
+# plt.ylim(0,100)
+# plt.grid(True)
+# plt.show()
+
+
+# plt.bar(
+#   students,
+#   std_avg,
+#   color=["blue","green","orange","red","yellow"]
+
+# )
+
+# plt.title("Student Wise Average")
+# plt.xlabel("Students")
+# plt.ylabel("Average Marks")
+
+# plt.ylim(0,100)
+# plt.grid(axis="y")
+
+# plt.show()
+
+
+# plt.plot(subjects,marks[0],marker="o",label="Charu")
+# plt.plot(subjects,marks[1],marker="s",label="Bharat")
+# plt.plot(subjects,marks[2],marker="^",label="Swara")
+# plt.plot(subjects,marks[3],marker="d",label="Ashish")
+# plt.plot(subjects,marks[4],marker="B",label="Gaurav")
+
+
+
+# plt.title("Subject Wise Student Performance")
+# plt.xlabel("Subjects")
+# plt.ylabel("Marks")
+# plt.legend()
+# plt.grid(True)
+# plt.ylim(0,100)
+
+
+# plt.show()
+
+# df = pd.read_csv("sales.csv").rename(columns={"Quantity": "Qty"})
+# df["Total_Sales"] = df["Qty"] * df["Price"]
+# rev = df.groupby("Category")["Total_Sales"].sum().sort_values(ascending=False)
+
+# plt.bar(rev.index, rev.values, color=["blue", "green", "orange", "red"])
+# plt.title("Revenue by Category")
+# plt.xlabel("Category")
+# plt.ylabel("Revenue")
+# plt.grid(axis="y")
+# for i, v in enumerate(rev.values):
+#     plt.text(i, v, f"{v:,}", ha="center", va="bottom")
+# plt.show()
+
+
+# plt.pie(
+#     rev.values,
+#     labels=rev.index,
+#     autopct="%1.1f%%",
+#     colors=["blue", "green", "orange", "red"],
+#     startangle=90
+# )
+# plt.title("Category wise quantity sold")
+# plt.show()
+
+# plt.hist(df["Price"], bins=6, color="steelblue", edgecolor="green")
+# plt.title("Product Price Distribution")
+# plt.xlabel("Price")
+# plt.ylabel("Number of Products")
+# plt.grid(axis="y")
+# plt.show()
+
+
+
+# plt.figure()
+# plt.scatter(df["Qty"], df["Total_Sales"], color="purple", s=80, edgecolor="black")
+# for _, r in df.iterrows():
+#     plt.annotate(r["Product"], (r["Qty"], r["Total_Sales"]), fontsize=8,
+#                  xytext=(4, 4), textcoords="offset points")
+# plt.title("Quantity vs Revenue")
+# plt.xlabel("Quantity Sold")
+# plt.ylabel("Revenue")
+# plt.grid(True)
+# plt.show()
+
+# plt.figure(figsize=(12, 5))
+# plt.plot(
+#     df["Order_ID"],
+#     df["Total_Sales"],
+#     color="orange",
+#     marker="o",
+#     linestyle="-",
+#     linewidth=2,
+#     markersize=6
+# )
+# plt.title("Revenue by Order")
+# plt.xlabel("Order ID")
+# plt.ylabel("Revenue")
+# plt.xticks(rotation=45)
+# plt.grid(True)
+# plt.tight_layout()
+# plt.show()
+
+# plt.plot(
+#   df["OrderID"],
+#   df["Revenue"],
+#   color="orange",
+#   marker="*"
+# )
+# plt.title("Revenue")
+
+# plt.scatter(
+#   df["Qunatity"],
+#   df["Revenue"],
+#   color="green"
+#   s=80
+# )
+# plt.title("Quantity vs Revenue")
+# plt.xlabel("Quantity")
+# plt.ylabel("Revenue")
+# plt.grid(True)
+# plt.show()
+
+
+
+# Sales analysis - run cell by cell in VS Code (click "Run Cell" above each # %%)
+# Needs: sales.csv in the same folder.  pip install pandas matplotlib
+
+# %% 1. Imports and load data
+
+import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
-from sqlalchemy.sql import true
-#student Names
-students = np.array(["Charu","Bharat","Swara","Ashish","Gaurav"])
-#marks
+import seaborn as sns
 
-marks=np.array([    [78,85,53,95],  
-                    [89,78,89,25],   
-                    [67,45,62,46],   
-                    [56,58,71,63],   
-                    [86,69,76,89] 
-               ])
+# tips=sns.load_dataset("tips")
+# print(tips)
+# total_bill = tips["total_bill"].to_numpy()
+# tip_np=tips["tip"].to_numpy()
+# print("Numpy Array - tot_bill:\n",total_bill[:10])
+# print("Numpy Array - tip:\n",tip_np[:10])
 
-subjects = ["Python","DSA","ADBMS","NT"]
-print(marks)
-print(subjects)
+# missing_total_bill = tips["total_bill"].isna().sum()
+# missing_tip=tips["tip"].isna().sum()
 
-#calculate sub wise average
-sub_avg = marks.mean(axis = 0)
-
-#calculate student wise avg
-std_avg = marks.mean(axis = 1)
-
-print("sub wise avg:",sub_avg)
-print("stud wise avg:",std_avg)
+# print("Missing Total Bill:\n",missing_total_bill)
+# print("Missing Total Tip:\n",missing_tip)
 
 
-plt.plot(
-  subjects,
-  sub_avg,
-  color="red",
-  marker="D",
-  linestyle="-",
-  linewidth=2,
-  markersize=8
+
+# median_tip=tips["tip"].median()
+# tips["tip"] = tips["tip"].fillna(median_tip)
+
+# print("Median Tip",median_tip)
+# print("Missing tip value after filling",tips["tip"].isna().sum())
+
+# tips["tip_percent"] = (tips["tip"]/tips["total_bill"])*100
+# tips["tip_rank"] = (tips["tip_percent"].rank(ascending=False))
+
+# print("\n Top 5 Ranked customers by tip percnetage")
+# print(tips[["total_bill","tip","tip_percent","tip_rank"]].head())
+
+# plt.figure(figsize=(8,6))
+# plt.scatter(tips["total_bill"],tips["tip"])
+# plt.xlabel("Total Bill ($)")
+# plt.ylabel("Tip ($)")
+# plt.title("Scatter Plot: Total Bill vs Tip")
+# plt.grid(True)
+# plt.show()
+
+
+# df = sns.load_dataset("car_crashes")
+# print(df)
+
+# total_arr=df["total"].to_numpy()
+# print(total_arr)
+
+
+
+# alcohol=pd.Series(df["alcohol"],name="alcohol")
+# print(alcohol)
+
+# print(df.isnull().sum())
+# df["not_distracted"] = df["not_distracted"].fillna(df["not_distracted"].mean())
+
+# print("Sum: ",df["not_distracted"].isnull().sum())
+
+# high_speed= df[df["speeding"]>df["speeding"].mean()]
+# print(high_speed)
+
+
+# plt.figure(figsize=(8, 6))
+# plt.scatter(df["alcohol"],df["speeding"],color="orange", edgecolors="black")
+# plt.xlabel("Alcohol-related crashes")
+# plt.ylabel("Speeding-related crashes")
+# plt.title("Alcohol vs Speeding")
+# plt.grid(True)
+# plt.show()
+
+
+
+import re 
+
+text = "Contact number is 234567876 aa aaa aaa aaaaaa aaaaa bbbb babb ab bbb abbbb PYTHON122 Java456 C++ === 2025-10-11"
+
+result = re.findall(r"\d",text)
+
+print(result)
+print(re.findall("Contact",text))
+print(re.findall("is",text)
 )
-plt.title("Subject Wise Average")
-plt.xlabel("Subjects")
-plt.ylabel("Average Marks")
+print(re.findall(r"a*",text))
+print(re.findall(r"a+",text))
+print(re.findall(r"a?",text))
+print(re.findall(r"b?",text))
 
-plt.ylim(0,100)
-plt.grid(True)
-plt.show()
+print(re.findall(r"[A-Z]",text))
+print(re.findall(r"[0-9]",text))
+print(re.findall(r"[A-Za-z]+",text))
 
+print(re.findall(r"PYTHON|Java",text))
+pattern = r"(\d{4})-(\d{2})-(\d{2})"
+result = re.search(pattern,text)
 
-plt.bar(
-  students,
-  std_avg,
-  color=["blue","green","orange","red","yellow"]
-
-)
-
-plt.title("Student Wise Average")
-plt.xlabel("Students")
-plt.ylabel("Average Marks")
-
-plt.ylim(0,100)
-plt.grid(axis="y")
-
-plt.show()
+if result:
+  print(result.group(0))
+  print(result.group(1))
+  print(result.group(2))
+  print(result.group(3))
 
 
-plt.plot(subjects,marks[0],marker="o",label="Charu")
-plt.plot(subjects,marks[1],marker="s",label="Bharat")
-plt.plot(subjects,marks[2],marker="^",label="Swara")
-plt.plot(subjects,marks[3],marker="d",label="Ashish")
-plt.plot(subjects,marks[4],marker="B",label="Gaurav")
+n_text = "cat category scatter cat"
+print(re.findall(r"\bcat\b",n_text))
+
+html = "<p>Hello</p><p>World</p>"
+print(re.findall(r"<.*>",html))
+print(re.findall(r"<.*?>",html))
+
+
+caps = "Python PYTHON python"
+print(re.findall(r"python",text,re.IGNORECASE))
+
+print(re.search(r"scatter",n_text))
+
+print(re.findall(r"scatter",n_text))
+
+print(re.sub(r"scatter","catter",n_text))
+
+print(re.split(r"\s",n_text))
+
+
+currency = "100 USD , 200 AED , 300 INR"
+
+print(re.findall(r"\d+(?= USD)",currency))
+
+print(re.findall(r"\d+(?! USD)",currency))
+
+print(re.findall(r"\d+(?! USD)",currency))
 
 
 
-plt.title("Subject Wise Student Performance")
-plt.xlabel("Subjects")
-plt.ylabel("Marks")
-plt.legend()
-plt.grid(True)
-plt.ylim(0,100)
 
 
-plt.show()
+# df = pd.read_csv("sales.csv", parse_dates=["date"])
+# print(df)
+
+# # %% 2. Column operations
+# df["Revenue"] = df["quantity"] * df["unit_price"]   # same as total_revenue
+
+# df["price_category"] = df["unit_price"].apply(
+#     lambda x: "premium" if x > 100
+#     else "medium" if x >= 30
+#     else "budget"
+# )
+
+# disc_rates = {
+#     "Electronics": 0.10,
+#     "Furniture": 0.15,
+#     "Office Supplies": 0.15,
+#     "Beverages": 0.05,
+# }
+# df["Discount_Rate"] = df["category"].map(disc_rates)
+# df["final_price"] = df["unit_price"] * (1 - df["Discount_Rate"])
+
+# print(df[["product", "category", "unit_price", "price_category",
+#           "Discount_Rate", "final_price"]])
+
+# # %% 3. Category report and overall summary
+# category_report = df.groupby("category").agg(
+#     total_ord=("order_id", "count"),
+#     total_qty=("quantity", "sum"),
+#     total_rev=("Revenue", "sum"),
+#     avg_order_revenue=("Revenue", "mean"),
+#     avg_unit_price=("unit_price", "mean"),
+# )
+# print(category_report.round(2))
+
+# print("\nTotal revenue          :", round(df["Revenue"].sum(), 2))
+# print("Total quantity sold    :", df["quantity"].sum())
+# print("Average revenue/order  :", round(df["Revenue"].mean(), 2))
+# print("Highest order revenue  :", df["Revenue"].max())
+# print("Lowest order revenue   :", df["Revenue"].min())
+# print("Total orders           :", len(df))
+
+# # %% 4. Bar chart - revenue by category
+# cat_revenue = df.groupby("category")["Revenue"].sum().sort_values(ascending=False)
+
+# plt.figure(figsize=(8, 5))
+# plt.bar(cat_revenue.index, cat_revenue.values,
+#         color="skyblue", edgecolor="black")
+# for i, v in enumerate(cat_revenue.values):
+#     plt.text(i, v, f"{v:,.2f}", ha="center", va="bottom")
+# plt.title("Category wise revenue")
+# plt.xlabel("Category")
+# plt.ylabel("Revenue")
+# plt.xticks(rotation=30)
+# plt.grid(axis="y")
+# plt.tight_layout()
+# plt.show()
+
+# # %% 5. Pie chart - quantity sold by category
+# cat_qty = df.groupby("category")["quantity"].sum()
+
+# plt.figure(figsize=(6, 6))
+# plt.pie(cat_qty, labels=cat_qty.index, autopct="%1.1f%%", startangle=90)
+# plt.title("Category wise quantity sold")
+# plt.show()
+
+# # %% 6. Histogram - unit price distribution
+# plt.figure(figsize=(8, 5))
+# plt.hist(df["unit_price"], bins=6, color="orange", edgecolor="red")
+# plt.title("Distribution of product price")
+# plt.xlabel("Unit price")
+# plt.ylabel("No. of products")
+# plt.grid(axis="y")
+# plt.show()
+
+# # %% 7. Scatter plot - quantity vs revenue
+# plt.figure(figsize=(8, 5))
+# plt.scatter(df["quantity"], df["Revenue"], color="purple", s=80, edgecolor="black")
+# for _, r in df.iterrows():
+#     plt.annotate(r["product"], (r["quantity"], r["Revenue"]), fontsize=8,
+#                  xytext=(4, 4), textcoords="offset points")
+# plt.title("Quantity vs Revenue")
+# plt.xlabel("Quantity")
+# plt.ylabel("Revenue")
+# plt.grid(True)
+# plt.show()
+
+# # %% 8. Line plot - revenue by order
+# plt.figure(figsize=(10, 5))
+# plt.plot(df["order_id"], df["Revenue"], color="orange", marker="*", markersize=10)
+# plt.title("Revenue across orders")
+# plt.xlabel("Order ID")
+# plt.ylabel("Revenue")
+# plt.xticks(rotation=45)
+# plt.grid(True)
+# plt.tight_layout()
+# plt.show()
 
 
 # =================================
