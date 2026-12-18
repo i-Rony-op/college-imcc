@@ -3334,3 +3334,25 @@ print(re.findall(r"\d+(?! USD)",currency))
 # )
 
 # print("\nCSV FILES CREATED SUCCESSFULLY!")
+
+
+
+from collections import Counter
+
+
+def top_k_frequent(nums: list[int], k: int) -> list[int]:
+    count = Counter(nums)
+    buckets = [[] for _ in range(len(nums) + 1)]  # index = frequency
+    for num, freq in count.items():
+        buckets[freq].append(num)
+
+    res = []
+    for freq in range(len(buckets) - 1, 0, -1):
+        for num in buckets[freq]:
+            res.append(num)
+            if len(res) == k:
+                return res
+
+
+print(top_k_frequent([1, 1, 1, 2, 2, 3], 2))  # [1, 2]
+print(top_k_frequent([1], 1))                 # [1]
