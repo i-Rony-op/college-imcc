@@ -3105,63 +3105,63 @@ import seaborn as sns
 
 
 
-import re 
+# import re 
 
-text = "Contact number is 234567876 aa aaa aaa aaaaaa aaaaa bbbb babb ab bbb abbbb PYTHON122 Java456 C++ === 2025-10-11"
+# text = "Contact number is 234567876 aa aaa aaa aaaaaa aaaaa bbbb babb ab bbb abbbb PYTHON122 Java456 C++ === 2025-10-11"
 
-result = re.findall(r"\d",text)
+# result = re.findall(r"\d",text)
 
-print(result)
-print(re.findall("Contact",text))
-print(re.findall("is",text)
-)
-print(re.findall(r"a*",text))
-print(re.findall(r"a+",text))
-print(re.findall(r"a?",text))
-print(re.findall(r"b?",text))
+# print(result)
+# print(re.findall("Contact",text))
+# print(re.findall("is",text)
+# )
+# print(re.findall(r"a*",text))
+# print(re.findall(r"a+",text))
+# print(re.findall(r"a?",text))
+# print(re.findall(r"b?",text))
 
-print(re.findall(r"[A-Z]",text))
-print(re.findall(r"[0-9]",text))
-print(re.findall(r"[A-Za-z]+",text))
+# print(re.findall(r"[A-Z]",text))
+# print(re.findall(r"[0-9]",text))
+# print(re.findall(r"[A-Za-z]+",text))
 
-print(re.findall(r"PYTHON|Java",text))
-pattern = r"(\d{4})-(\d{2})-(\d{2})"
-result = re.search(pattern,text)
+# print(re.findall(r"PYTHON|Java",text))
+# pattern = r"(\d{4})-(\d{2})-(\d{2})"
+# result = re.search(pattern,text)
 
-if result:
-  print(result.group(0))
-  print(result.group(1))
-  print(result.group(2))
-  print(result.group(3))
-
-
-n_text = "cat category scatter cat"
-print(re.findall(r"\bcat\b",n_text))
-
-html = "<p>Hello</p><p>World</p>"
-print(re.findall(r"<.*>",html))
-print(re.findall(r"<.*?>",html))
+# if result:
+#   print(result.group(0))
+#   print(result.group(1))
+#   print(result.group(2))
+#   print(result.group(3))
 
 
-caps = "Python PYTHON python"
-print(re.findall(r"python",text,re.IGNORECASE))
+# n_text = "cat category scatter cat"
+# print(re.findall(r"\bcat\b",n_text))
 
-print(re.search(r"scatter",n_text))
-
-print(re.findall(r"scatter",n_text))
-
-print(re.sub(r"scatter","catter",n_text))
-
-print(re.split(r"\s",n_text))
+# html = "<p>Hello</p><p>World</p>"
+# print(re.findall(r"<.*>",html))
+# print(re.findall(r"<.*?>",html))
 
 
-currency = "100 USD , 200 AED , 300 INR"
+# caps = "Python PYTHON python"
+# print(re.findall(r"python",text,re.IGNORECASE))
 
-print(re.findall(r"\d+(?= USD)",currency))
+# print(re.search(r"scatter",n_text))
 
-print(re.findall(r"\d+(?! USD)",currency))
+# print(re.findall(r"scatter",n_text))
 
-print(re.findall(r"\d+(?! USD)",currency))
+# print(re.sub(r"scatter","catter",n_text))
+
+# print(re.split(r"\s",n_text))
+
+
+# currency = "100 USD , 200 AED , 300 INR"
+
+# print(re.findall(r"\d+(?= USD)",currency))
+
+# print(re.findall(r"\d+(?! USD)",currency))
+
+# print(re.findall(r"\d+(?! USD)",currency))
 
 
 
@@ -3337,22 +3337,131 @@ print(re.findall(r"\d+(?! USD)",currency))
 
 
 
-from collections import Counter
+# from collections import Counter
 
 
-def top_k_frequent(nums: list[int], k: int) -> list[int]:
-    count = Counter(nums)
-    buckets = [[] for _ in range(len(nums) + 1)]  # index = frequency
-    for num, freq in count.items():
-        buckets[freq].append(num)
+# def top_k_frequent(nums: list[int], k: int) -> list[int]:
+#     count = Counter(nums)
+#     buckets = [[] for _ in range(len(nums) + 1)]  # index = frequency
+#     for num, freq in count.items():
+#         buckets[freq].append(num)
 
-    res = []
-    for freq in range(len(buckets) - 1, 0, -1):
-        for num in buckets[freq]:
-            res.append(num)
-            if len(res) == k:
-                return res
+#     res = []
+#     for freq in range(len(buckets) - 1, 0, -1):
+#         for num in buckets[freq]:
+#             res.append(num)
+#             if len(res) == k:
+#                 return res
 
 
-print(top_k_frequent([1, 1, 1, 2, 2, 3], 2))  # [1, 2]
-print(top_k_frequent([1], 1))                 # [1]
+# print(top_k_frequent([1, 1, 1, 2, 2, 3], 2))  # [1, 2]
+# print(top_k_frequent([1], 1))                 # [1]
+
+
+
+partitions = 0
+comparisons = 0
+
+def merge_sort(arr):
+    global partitions, comparisons
+
+    if len(arr) <= 1:
+        return arr
+
+    mid = len(arr) // 2
+    partitions += 1                  
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+
+    result = []
+    i = 0
+    j = 0
+    while i < len(left) and j < len(right):
+        comparisons += 1            
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    return result + left[i:] + right[j:]
+
+data = [28, 17, 44, 5, 10, 81, 11]
+
+print("Unsorted Array:", data)
+print("Merge Sort:", merge_sort(data))
+print("No. of partitions:", partitions)
+print("No. of comparisons:", comparisons)
+
+
+
+
+partitions = 0
+swaps = 0
+
+def quick_sort(arr, low, high):
+    global partitions, swaps
+
+    if low < high:
+        partitions += 1            
+        pivot = arr[high]
+        i = low
+
+        for j in range(low, high):
+            if arr[j] < pivot:
+                arr[i], arr[j] = arr[j], arr[i]
+                swaps += 1
+                i += 1
+
+        arr[i], arr[high] = arr[high], arr[i]
+        swaps += 1                   
+
+        quick_sort(arr, low, i - 1)
+        quick_sort(arr, i + 1, high)
+
+# arr = list(map(int, input("Enter elements separated by space: ").split()))
+arr = data
+print("Unsorted Array:", arr)
+quick_sort(arr, 0, len(arr) - 1)
+print("Quick Sort:", arr)
+print("No. of partitions:", partitions)
+print("No. of swaps:", swaps)
+
+
+
+
+
+def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+
+def binary_search(arr, key):
+    low, high = 0, len(arr) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == key:
+            return True
+        elif arr[mid] < key:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return False
+
+arr = list(map(int, input("Enter elements separated by space: ").split()))
+
+print("Unsorted Array:", arr)
+bubble_sort(arr)
+print("Bubble Sort:", arr)
+
+key = int(input("Enter element to search: "))
+
+if binary_search(arr, key):
+    print("Found")
+else:
+    print("Not found")
+
+
