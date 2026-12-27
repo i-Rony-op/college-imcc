@@ -3359,127 +3359,302 @@ import seaborn as sns
 
 
 
-partitions = 0
-comparisons = 0
+# partitions = 0
+# comparisons = 0
 
-def merge_sort(arr):
-    global partitions, comparisons
+# def merge_sort(arr):
+#     global partitions, comparisons
 
-    if len(arr) <= 1:
-        return arr
+#     if len(arr) <= 1:
+#         return arr
 
-    mid = len(arr) // 2
-    partitions += 1                  
-    left = merge_sort(arr[:mid])
-    right = merge_sort(arr[mid:])
+#     mid = len(arr) // 2
+#     partitions += 1                  
+#     left = merge_sort(arr[:mid])
+#     right = merge_sort(arr[mid:])
 
-    result = []
-    i = 0
-    j = 0
-    while i < len(left) and j < len(right):
-        comparisons += 1            
-        if left[i] <= right[j]:
-            result.append(left[i])
-            i += 1
-        else:
-            result.append(right[j])
-            j += 1
+#     result = []
+#     i = 0
+#     j = 0
+#     while i < len(left) and j < len(right):
+#         comparisons += 1            
+#         if left[i] <= right[j]:
+#             result.append(left[i])
+#             i += 1
+#         else:
+#             result.append(right[j])
+#             j += 1
 
-    return result + left[i:] + right[j:]
+#     return result + left[i:] + right[j:]
 
-data = [28, 17, 44, 5, 10, 81, 11]
+# data = [28, 17, 44, 5, 10, 81, 11]
 
-print("Unsorted Array:", data)
-print("Merge Sort:", merge_sort(data))
-print("No. of partitions:", partitions)
-print("No. of comparisons:", comparisons)
-
-
+# print("Unsorted Array:", data)
+# print("Merge Sort:", merge_sort(data))
+# print("No. of partitions:", partitions)
+# print("No. of comparisons:", comparisons)
 
 
-partitions = 0
-swaps = 0
 
-def quick_sort(arr, low, high):
-    global partitions, swaps
 
-    if low < high:
-        partitions += 1            
-        pivot = arr[high]
-        i = low
+# partitions = 0
+# swaps = 0
 
-        for j in range(low, high):
-            if arr[j] < pivot:
-                arr[i], arr[j] = arr[j], arr[i]
-                swaps += 1
-                i += 1
+# def quick_sort(arr, low, high):
+#     global partitions, swaps
 
-        arr[i], arr[high] = arr[high], arr[i]
-        swaps += 1                   
+#     if low < high:
+#         partitions += 1            
+#         pivot = arr[high]
+#         i = low
 
-        quick_sort(arr, low, i - 1)
-        quick_sort(arr, i + 1, high)
+#         for j in range(low, high):
+#             if arr[j] < pivot:
+#                 arr[i], arr[j] = arr[j], arr[i]
+#                 swaps += 1
+#                 i += 1
+
+#         arr[i], arr[high] = arr[high], arr[i]
+#         swaps += 1                   
+
+#         quick_sort(arr, low, i - 1)
+#         quick_sort(arr, i + 1, high)
+
+# # arr = list(map(int, input("Enter elements separated by space: ").split()))
+# arr = data
+# print("Unsorted Array:", arr)
+# quick_sort(arr, 0, len(arr) - 1)
+# print("Quick Sort:", arr)
+# print("No. of partitions:", partitions)
+# print("No. of swaps:", swaps)
+
+
+
+
+
+# def bubble_sort(arr):
+#     n = len(arr)
+#     for i in range(n - 1):
+#         for j in range(n - 1 - i):
+#             if arr[j] > arr[j + 1]:
+#                 arr[j], arr[j + 1] = arr[j + 1], arr[j]
+
+# def binary_search(arr, key):
+#     low, high = 0, len(arr) - 1
+#     while low <= high:
+#         mid = (low + high) // 2
+#         if arr[mid] == key:
+#             return True
+#         elif arr[mid] < key:
+#             low = mid + 1
+#         else:
+#             high = mid - 1
+#     return False
 
 # arr = list(map(int, input("Enter elements separated by space: ").split()))
-arr = data
-print("Unsorted Array:", arr)
-quick_sort(arr, 0, len(arr) - 1)
-print("Quick Sort:", arr)
-print("No. of partitions:", partitions)
-print("No. of swaps:", swaps)
+
+# print("Unsorted Array:", arr)
+# bubble_sort(arr)
+# print("Bubble Sort:", arr)
+
+# key = int(input("Enter element to search: "))
+
+# if binary_search(arr, key):
+#     print("Found")
+# else:
+#     print("Not found")
 
 
 
 
 
-def bubble_sort(arr):
-    n = len(arr)
-    for i in range(n - 1):
-        for j in range(n - 1 - i):
-            if arr[j] > arr[j + 1]:
-                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+# def longest_consecutive(nums: list[int]) -> int:
+#     s = set(nums)
+#     best = 0
+#     for x in s:
+#         if x - 1 not in s:          # x is the start of a sequence
+#             length = 1
+#             while x + length in s:
+#                 length += 1
+#             best = max(best, length)
+#     return best
 
-def binary_search(arr, key):
-    low, high = 0, len(arr) - 1
-    while low <= high:
-        mid = (low + high) // 2
-        if arr[mid] == key:
-            return True
-        elif arr[mid] < key:
-            low = mid + 1
-        else:
-            high = mid - 1
-    return False
 
-arr = list(map(int, input("Enter elements separated by space: ").split()))
-
-print("Unsorted Array:", arr)
-bubble_sort(arr)
-print("Bubble Sort:", arr)
-
-key = int(input("Enter element to search: "))
-
-if binary_search(arr, key):
-    print("Found")
-else:
-    print("Not found")
+# print(longest_consecutive([100, 4, 200, 1, 3, 2]))            # 4
+# print(longest_consecutive([0, 3, 7, 2, 5, 8, 4, 6, 0, 1]))    # 9
+# print(longest_consecutive([]))                                # 0
 
 
 
 
-
-def longest_consecutive(nums: list[int]) -> int:
-    s = set(nums)
-    best = 0
-    for x in s:
-        if x - 1 not in s:          # x is the start of a sequence
-            length = 1
-            while x + length in s:
-                length += 1
-            best = max(best, length)
-    return best
+# SET 13: School Examination System
+import random
+import threading
+import time
+# Q8. Create examutils.py module and import it
+import examutils
 
 
-print(longest_consecutive([100, 4, 200, 1, 3, 2]))            # 4
-print(longest_consecutive([0, 3, 7, 2, 5, 8, 4, 6, 0, 1]))    # 9
-print(longest_consecutive([]))                                # 0
+class InvalidMarks(Exception):
+    pass
+
+
+# Q1. Create Exam class with Exam ID and Subject Name
+class Exam:
+    def __init__(self, exam_id, subject):
+        self.exam_id = exam_id
+        self.subject = subject
+        self.marks = 0
+
+    def display(self):
+        print(f"Exam ID: {self.exam_id} , Subject: {self.subject}")
+
+    # Q3. Implement Getter and Setter for Marks
+    def set_marks(self, marks):
+        # Q6. Handle invalid marks using Exception Handling
+        if marks < 0 or marks > 100:
+            raise InvalidMarks("Marks must be 0 to 100")
+        self.marks = marks
+
+    def get_marks(self):
+        return self.marks
+
+    # Q4. Calculate Result (Pass/Fail) using method
+    def result(self):
+        if self.marks >= 40:
+            return "Pass"
+        return "Fail"
+
+
+# Q9. Implement StudentExam inheritance and method overriding
+class StudentExam(Exam):
+    def display(self):
+        print("Student exam")
+        super().display()
+
+
+# Q5. Create School container class to store multiple exams
+class School:
+    def __init__(self):
+        self.exams = []
+
+    def add_exam(self, exam):
+        self.exams.append(exam)
+
+    def display_all(self):
+        for e in self.exams:
+            e.display()
+            print("Marks:", e.get_marks(), "Result:", e.result())
+
+
+# Q2. Create object and display exam details
+e1 = StudentExam(1, "Python")
+e2 = StudentExam(2, "DSA")
+
+try:
+    e1.set_marks(85)
+    e2.set_marks(30)
+    e2.set_marks(150)
+except InvalidMarks as e:
+    print(e)
+
+s = School()
+s.add_exam(e1)
+s.add_exam(e2)
+s.display_all()
+
+# Q7. Generate Hall Ticket Number using random module
+hall_ticket = random.randint(1000, 9999)
+print("Hall Ticket Number:", hall_ticket)
+
+examutils.issue("Asha")
+
+
+# Q10. Create thread for result generation using sleep() and join()
+def generate_result():
+    print("Generating result...")
+    time.sleep(1)
+    print("Result generated")
+
+
+t = threading.Thread(target=generate_result)
+t.start()
+t.join()
+
+
+
+from collections import deque
+
+
+class Transaction:
+    def __init__(self, tid, amount):
+        self.tid = tid
+        self.amount = amount
+
+    def display(self):
+        print(f"Transaction ID: {self.tid} , Amount: {self.amount}")
+
+
+class TransactionStack:
+    def __init__(self):
+        self.stack = []
+
+    def push(self, tid, amount):
+        self.stack.append(Transaction(tid, amount))
+        print("Pushed", tid)
+
+    def pop(self):
+        if not self.stack:
+            print("Stack is empty")
+            return
+        t = self.stack.pop()
+        print("Popped", t.tid)
+
+    def display(self):
+        if not self.stack:
+            print("Stack is empty")
+            return
+        for t in reversed(self.stack):
+            t.display()
+
+    def search(self, tid):
+        for t in self.stack:
+            if t.tid == tid:
+                t.display()
+                return
+        print("Transaction not found")
+
+    def total(self):
+        total = 0
+        for t in self.stack:
+            total += t.amount
+        return total
+
+    def reverse(self):
+        queue = deque()
+        while self.stack:
+            queue.append(self.stack.pop())
+        while queue:
+            self.stack.append(queue.popleft())
+
+
+s = TransactionStack()
+s.push(1, 500)
+s.push(2, 1200)
+s.push(3, 750)
+s.push(4, 300)
+
+print("\nStack (top first)")
+s.display()
+
+print()
+s.pop()
+
+print("\nSearch 2")
+s.search(2)
+
+print("\nTotal amount:", s.total())
+
+s.reverse()
+print("\nAfter reversing (top first)")
+s.display()
