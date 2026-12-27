@@ -3465,3 +3465,21 @@ else:
     print("Not found")
 
 
+
+
+
+def longest_consecutive(nums: list[int]) -> int:
+    s = set(nums)
+    best = 0
+    for x in s:
+        if x - 1 not in s:          # x is the start of a sequence
+            length = 1
+            while x + length in s:
+                length += 1
+            best = max(best, length)
+    return best
+
+
+print(longest_consecutive([100, 4, 200, 1, 3, 2]))            # 4
+print(longest_consecutive([0, 3, 7, 2, 5, 8, 4, 6, 0, 1]))    # 9
+print(longest_consecutive([]))                                # 0
