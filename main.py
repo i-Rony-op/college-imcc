@@ -2380,6 +2380,7 @@
 # print(product_except_self([1, 2, 3, 4]))       # [24, 12, 8, 6]
 # print(product_except_self([-1, 1, 0, -3, 3]))  # [0, 0, 9, 0, 0]
 
+from unittest import result
 import numpy as np
 
 # arr = np.array([1, 2, 3, 4, 5])
@@ -3359,6 +3360,58 @@ import seaborn as sns
 
 
 
+
+
+
+
+
+# def longest_consecutive(nums: list[int]) -> int:
+#     s = set(nums)
+#     best = 0
+#     for x in s:
+#         if x - 1 not in s:          # x is the start of a sequence
+#             length = 1
+#             while x + length in s:
+#                 length += 1
+#             best = max(best, length)
+#     return best
+
+
+# print(longest_consecutive([100, 4, 200, 1, 3, 2]))            # 4
+# print(longest_consecutive([0, 3, 7, 2, 5, 8, 4, 6, 0, 1]))    # 9
+# print(longest_consecutive([]))                                # 0
+
+
+
+
+
+# def merge(left,right):
+#   result = []
+#   i =j=0
+#   while i < len(left) and j <len(right):
+#     if left[i] <= right[j]:
+#       result.append(left[i])
+#       i +=1
+#     else:
+#       result.append(right[j])
+#       j+=1
+#   result.extend(left[i:])
+#   result.extend(right[j:])
+#   return result 
+# def merge_sort(arr):
+#   if len(arr)<=1:
+#     return arr
+#   mid = len(arr)//2
+#   left = merge_sort(arr[:mid])
+#   right = merge_sort(arr[mid:])
+#   return merge(left,right)
+
+# print(merge_sort([38, 27, 43, 3, 9, 82, 10]))
+
+
+
+
+
 # partitions = 0
 # comparisons = 0
 
@@ -3465,196 +3518,95 @@ import seaborn as sns
 #     print("Not found")
 
 
+# books = []
+# for i in range(5):
+#   id = int(input("ID: "))
+#   title = input("Tittle: ")
+#   books.append({"id":id,"title":title})
 
 
 
-# def longest_consecutive(nums: list[int]) -> int:
-#     s = set(nums)
-#     best = 0
-#     for x in s:
-#         if x - 1 not in s:          # x is the start of a sequence
-#             length = 1
-#             while x + length in s:
-#                 length += 1
-#             best = max(best, length)
-#     return best
+# def bubble_sort(books):
+#   for i in range(len(books)-1):
+#     for j in range(len(books)-1-i):
+#       if books[j]["id"] > books[j+1]["id"]:
+#         books[j] , books[j+1] = books[j+1] , books[j]
+
+# def binary_search(books, key):
+#   low = 0
+#   high = len(books)-1
+#   while(low<=high):
+#     mid=(low+high)//2
+#     if books[mid]["id"] == key:
+#       return books[mid]
+#     elif books[mid]["id"] < key:
+#       low = mid+1
+#     else:
+#       high = mid -1
+
+#   return None
 
 
-# print(longest_consecutive([100, 4, 200, 1, 3, 2]))            # 4
-# print(longest_consecutive([0, 3, 7, 2, 5, 8, 4, 6, 0, 1]))    # 9
-# print(longest_consecutive([]))                                # 0
+# bubble_sort(books)
+# print(books)
 
-
-
-
-# SET 13: School Examination System
-import random
-import threading
-import time
-# Q8. Create examutils.py module and import it
-import examutils
-
-
-class InvalidMarks(Exception):
-    pass
-
-
-# Q1. Create Exam class with Exam ID and Subject Name
-class Exam:
-    def __init__(self, exam_id, subject):
-        self.exam_id = exam_id
-        self.subject = subject
-        self.marks = 0
-
-    def display(self):
-        print(f"Exam ID: {self.exam_id} , Subject: {self.subject}")
-
-    # Q3. Implement Getter and Setter for Marks
-    def set_marks(self, marks):
-        # Q6. Handle invalid marks using Exception Handling
-        if marks < 0 or marks > 100:
-            raise InvalidMarks("Marks must be 0 to 100")
-        self.marks = marks
-
-    def get_marks(self):
-        return self.marks
-
-    # Q4. Calculate Result (Pass/Fail) using method
-    def result(self):
-        if self.marks >= 40:
-            return "Pass"
-        return "Fail"
-
-
-# Q9. Implement StudentExam inheritance and method overriding
-class StudentExam(Exam):
-    def display(self):
-        print("Student exam")
-        super().display()
-
-
-# Q5. Create School container class to store multiple exams
-class School:
-    def __init__(self):
-        self.exams = []
-
-    def add_exam(self, exam):
-        self.exams.append(exam)
-
-    def display_all(self):
-        for e in self.exams:
-            e.display()
-            print("Marks:", e.get_marks(), "Result:", e.result())
-
-
-# Q2. Create object and display exam details
-e1 = StudentExam(1, "Python")
-e2 = StudentExam(2, "DSA")
-
-try:
-    e1.set_marks(85)
-    e2.set_marks(30)
-    e2.set_marks(150)
-except InvalidMarks as e:
-    print(e)
-
-s = School()
-s.add_exam(e1)
-s.add_exam(e2)
-s.display_all()
-
-# Q7. Generate Hall Ticket Number using random module
-hall_ticket = random.randint(1000, 9999)
-print("Hall Ticket Number:", hall_ticket)
-
-examutils.issue("Asha")
-
-
-# Q10. Create thread for result generation using sleep() and join()
-def generate_result():
-    print("Generating result...")
-    time.sleep(1)
-    print("Result generated")
-
-
-t = threading.Thread(target=generate_result)
-t.start()
-t.join()
+# found = binary_search(books,4)
+# if found:
+#   print("Found", found["title"])
+# else:
+#   print("Not Found")
 
 
 
-from collections import deque
+
+arr= []
+for i in range(5):
+  roll= int(input("ROLL: "))
+  name = input("Name: ")
+  marks = int(input("Marks: "))
+  arr.append({"roll":roll,"name":name,"marks":marks})
+
+partitions = 0
+comparisons= 0
+def merge_sort(arr):
+  global partitions,comparisons
+  if len(arr)<=1:
+    return arr
+  mid = len(arr)//2
+  partitions+=1
+  left = merge_sort(arr[:mid])
+  right = merge_sort(arr[mid:])
+  result = []
+  i = j= 0
+  while i <len(left) and j <len(right):
+    comparisons+=1
+    if left[i]["marks"] <= right[j]["marks"]:
+      result.append(left[i])
+      i+=1
+    else:
+      result.append(right[j])
+      j+=1
+  return result + left[i:] + right[j:]
+
+def binary_search(arr,key):
+  low = 0
+  high = len(arr)-1
+  while low<= high:
+    mid = (low+high) //2
+    if arr[mid]["roll"] == key:
+      return arr[mid]
+    elif arr[mid]["roll"] < key:
+      low = mid + 1
+    else:
+      high = mid-1
+  return None
 
 
-class Transaction:
-    def __init__(self, tid, amount):
-        self.tid = tid
-        self.amount = amount
+merge_sort(arr)
+print(arr)
+found = binary_search(arr,3)
 
-    def display(self):
-        print(f"Transaction ID: {self.tid} , Amount: {self.amount}")
-
-
-class TransactionStack:
-    def __init__(self):
-        self.stack = []
-
-    def push(self, tid, amount):
-        self.stack.append(Transaction(tid, amount))
-        print("Pushed", tid)
-
-    def pop(self):
-        if not self.stack:
-            print("Stack is empty")
-            return
-        t = self.stack.pop()
-        print("Popped", t.tid)
-
-    def display(self):
-        if not self.stack:
-            print("Stack is empty")
-            return
-        for t in reversed(self.stack):
-            t.display()
-
-    def search(self, tid):
-        for t in self.stack:
-            if t.tid == tid:
-                t.display()
-                return
-        print("Transaction not found")
-
-    def total(self):
-        total = 0
-        for t in self.stack:
-            total += t.amount
-        return total
-
-    def reverse(self):
-        queue = deque()
-        while self.stack:
-            queue.append(self.stack.pop())
-        while queue:
-            self.stack.append(queue.popleft())
-
-
-s = TransactionStack()
-s.push(1, 500)
-s.push(2, 1200)
-s.push(3, 750)
-s.push(4, 300)
-
-print("\nStack (top first)")
-s.display()
-
-print()
-s.pop()
-
-print("\nSearch 2")
-s.search(2)
-
-print("\nTotal amount:", s.total())
-
-s.reverse()
-print("\nAfter reversing (top first)")
-s.display()
+if found:
+  print("Found", found["roll"])
+else:
+  print("Not Found")
