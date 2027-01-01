@@ -3559,54 +3559,147 @@ import seaborn as sns
 
 
 
-arr= []
-for i in range(5):
-  roll= int(input("ROLL: "))
-  name = input("Name: ")
-  marks = int(input("Marks: "))
-  arr.append({"roll":roll,"name":name,"marks":marks})
+# arr= []
+# for i in range(5):
+#   roll= int(input("ROLL: "))
+#   name = input("Name: ")
+#   marks = int(input("Marks: "))
+#   arr.append({"roll":roll,"name":name,"marks":marks})
 
-partitions = 0
-comparisons= 0
-def merge_sort(arr):
-  global partitions,comparisons
-  if len(arr)<=1:
-    return arr
-  mid = len(arr)//2
-  partitions+=1
-  left = merge_sort(arr[:mid])
-  right = merge_sort(arr[mid:])
-  result = []
-  i = j= 0
-  while i <len(left) and j <len(right):
-    comparisons+=1
-    if left[i]["marks"] <= right[j]["marks"]:
-      result.append(left[i])
-      i+=1
-    else:
-      result.append(right[j])
-      j+=1
-  return result + left[i:] + right[j:]
+# partitions = 0
+# comparisons= 0
+# def merge_sort(arr):
+#   global partitions,comparisons
+#   if len(arr)<=1:
+#     return arr
+#   mid = len(arr)//2
+#   partitions+=1
+#   left = merge_sort(arr[:mid])
+#   right = merge_sort(arr[mid:])
+#   result = []
+#   i = j= 0
+#   while i <len(left) and j <len(right):
+#     comparisons+=1
+#     if left[i]["marks"] <= right[j]["marks"]:
+#       result.append(left[i])
+#       i+=1
+#     else:
+#       result.append(right[j])
+#       j+=1
+#   return result + left[i:] + right[j:]
 
-def binary_search(arr,key):
-  low = 0
-  high = len(arr)-1
-  while low<= high:
-    mid = (low+high) //2
-    if arr[mid]["roll"] == key:
-      return arr[mid]
-    elif arr[mid]["roll"] < key:
-      low = mid + 1
-    else:
-      high = mid-1
-  return None
+# def binary_search(arr,key):
+#   low = 0
+#   high = len(arr)-1
+#   while low<= high:
+#     mid = (low+high) //2
+#     if arr[mid]["roll"] == key:
+#       return arr[mid]
+#     elif arr[mid]["roll"] < key:
+#       low = mid + 1
+#     else:
+#       high = mid-1
+#   return None
 
 
-merge_sort(arr)
+# merge_sort(arr)
+# print(arr)
+# found = binary_search(arr,3)
+
+# if found:
+#   print("Found", found["roll"])
+# else:
+#   print("Not Found")
+
+
+
+import numpy as np
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+crashes = sns.load_dataset("car_crashes")
+print(crashes.head())
+
+
+arr = crashes["total"].to_numpy()
 print(arr)
-found = binary_search(arr,3)
 
-if found:
-  print("Found", found["roll"])
-else:
-  print("Not Found")
+
+alcohol = pd.Series(crashes["alcohol"])
+print(alcohol.head(10))
+
+
+
+print(crashes.isnull().sum())
+
+median=crashes["not_distracted"].median()
+crashes["not_distracted"] = crashes["not_distracted"].fillna(median)
+print(crashes["not_distracted"].head(10))
+
+
+speeding = crashes["speeding"].median()
+print(crashes[crashes["speeding"]>speeding])
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Q1. Store marks and find subject and student averages. (2 M)
+students = np.array(["Charu", "Bharat", "Swara", "Ashish", "Rohan"])
+subjects = ["Python", "DSA", "ADBMS", "NT"]
+marks = np.array([
+    [78, 85, 94, 82],
+    [89, 40, 96, 79],
+    [63, 35, 68, 69],
+    [56, 58, 28, 63],
+    [86, 69, 76, 89]
+])
+sub_avg = marks.mean(axis=0)
+stu_avg = marks.mean(axis=1)
+print(sub_avg)
+print(stu_avg)
+
+# Q2. Line graph of subject-wise average. (5 M)
+plt.plot(subjects, sub_avg, color="red", marker="o", linestyle="-", linewidth=2, markersize=8)
+plt.title("Subject wise Average")
+plt.xlabel("Subject")
+plt.ylabel("Average Marks")
+plt.ylim(0, 100)
+plt.grid(True)
+plt.show()
+
+# Q3. Bar graph of student-wise average. (5 M)
+plt.bar(students, stu_avg, color=["blue", "green", "orange", "purple", "red"])
+plt.title("Student wise Average")
+plt.xlabel("Student")
+plt.ylabel("Average Marks")
+plt.ylim(0, 100)
+plt.show()
+
+# Q4. One line for each student. (5 M)
+for i in range(len(students)):
+    plt.plot(subjects, marks[i], marker="o", label=students[i])
+plt.title("Subject wise Student Performance")
+plt.xlabel("Subject")
+plt.ylabel("Marks")
+plt.ylim(0, 100)
+plt.legend()
+plt.grid(True)
+plt.show()
+
+# Q5. Scatter plot of study hours vs marks, and histogram of all marks. (8 M)
+study_hrs = np.array([1, 2, 3, 4, 5, 6, 7])
+hrs_marks = np.array([40, 78, 56, 85, 60, 96, 74])
+plt.scatter(study_hrs, hrs_marks, color="green", s=80)
+plt.title("Study Hours vs Marks")
+plt.xlabel("Study Hours")
+plt.ylabel("Marks")
+plt.grid(True)
+plt.show()
+
+all_marks = marks.flatten()          # 2D to 1D
+plt.hist(all_marks, bins=5, color="skyblue", edgecolor="black")
+plt.title("Distribution of Student Marks")
+plt.xlabel("Marks")
+plt.ylabel("Frequency")
+plt.show()
